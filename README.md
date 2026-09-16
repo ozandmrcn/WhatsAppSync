@@ -23,7 +23,7 @@ Python 3.7+ yeterlidir. Harici paket gerekmez.
 
 ```bash
 # Depoyu klonlayın veya dosyaları kopyalayın
-cd wp/
+cd ./WhatsAppSync
 ```
 
 ## Kullanım
@@ -41,6 +41,7 @@ wp/
 ```
 
 Her ZIP/klasör şu formatta olmalıdır:
+
 - `.txt` sohbet dosyası (WhatsApp formatında)
 - Medya dosyaları (aynı dizinde): `IMG-YYYYMMDD-WA####.jpg`, `VID-YYYYMMDD-WA####.mp4`, vb.
 
@@ -140,16 +141,16 @@ DD.MM.YYYY HH:MM - Mesajlar ve aramalar uçtan uca şifrelidir.
 
 ## Mesaj Tipleri
 
-| Tip | Algılama |
-|-----|----------|
-| `text` | Varsayılan — medya içermeyen mesajlar |
-| `image` | `IMG-*.jpg`, `.jpeg`, `.png`, `.gif` |
-| `video` | `VID-*.mp4`, `.mov` |
-| `audio` | `AUD-*`, `PTT-*` ön ekleri; `.m4a`, `.mp3`, `.ogg`, `.opus`, `.wav` |
-| `sticker` | `STK-*.webp` |
-| `document` | `DOC-*` ön eki; `.pdf`, `.docx`, `.xlsx`, `.vcf` |
-| `empty` | Boş içerik (tek seferlik medya, silinmiş mesajlar) |
-| `system` | Sistem mesajları (şifreleme uyarıları) |
+| Tip        | Algılama                                                            |
+| ---------- | ------------------------------------------------------------------- |
+| `text`     | Varsayılan — medya içermeyen mesajlar                               |
+| `image`    | `IMG-*.jpg`, `.jpeg`, `.png`, `.gif`                                |
+| `video`    | `VID-*.mp4`, `.mov`                                                 |
+| `audio`    | `AUD-*`, `PTT-*` ön ekleri; `.m4a`, `.mp3`, `.ogg`, `.opus`, `.wav` |
+| `sticker`  | `STK-*.webp`                                                        |
+| `document` | `DOC-*` ön eki; `.pdf`, `.docx`, `.xlsx`, `.vcf`                    |
+| `empty`    | Boş içerik (tek seferlik medya, silinmiş mesajlar)                  |
+| `system`   | Sistem mesajları (şifreleme uyarıları)                              |
 
 ## Slug Sistemi
 
@@ -162,6 +163,7 @@ Sohbet adları dosya adlarına dönüştürülürken:
 5. Maksimum 80 karakter
 
 Örnekler:
+
 - `Ahmet ile WhatsApp Sohbeti` → `Ahmet_ile_WhatsApp_Sohbeti`
 - `Hüseyin ile WhatsApp Sohbeti` → `Hu_seyin_ile_WhatsApp_Sohbeti_e5a1`
 - `🌚 ile WhatsApp Sohbeti` → `🌚_ile_WhatsApp_Sohbeti_e806`
