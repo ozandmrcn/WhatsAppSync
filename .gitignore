@@ -1,7 +1,8 @@
 __pycache__/
 *.pyc
 *.zip
-newdata/
+newdata/*
+!newdata/
 synceddata/
 .DS_Store
 Thumbs.db
