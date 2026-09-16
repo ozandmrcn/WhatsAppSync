@@ -3,6 +3,7 @@ __pycache__/
 *.zip
 newdata/*
 !newdata/
+!newdata/.gitkeep
 synceddata/
 .DS_Store
 Thumbs.db
