@@ -41,7 +41,7 @@ the standard library**, so there is nothing to install and nothing to run in the
 | **Incremental sync** | New exports are merged with previously synced messages; duplicates are removed by `(timestamp, sender, first 80 chars)`. |
 | **Merge-safe** | Chats that disappear from `newdata/` are still served from `synceddata/json/`, so the archive never silently loses history. |
 | **Media handling** | Images, video, audio/voice notes, stickers and documents are copied next to the generated pages and rendered inline. |
-| **Global + in-chat search** | Client-side search across every chat, or filter the current conversation. |
+| **Global search** | Client-side search across every chat, results grouped per conversation with links to the matching message. |
 | **Pagination** | Chats larger than 3,000 messages are split by day boundaries, newest page first. |
 | **Media gallery + lightbox** | Grid overview of all media, fullscreen viewer with arrow navigation, thumbnail strip and "go to message". |
 | **Dark / light theme** | Follows the OS preference on first visit, then remembers the choice in `localStorage`. |
@@ -53,7 +53,7 @@ the standard library**, so there is nothing to install and nothing to run in the
 
 ## Requirements
 
-- **Python 3.7 or newer** (tested with Python 3.14).
+- **Python 3.7 or newer.**
 - No `pip install`, no virtualenv, no database, no Node.js.
 - A modern browser to view the generated archive.
 
@@ -98,7 +98,8 @@ Sohbet sayisi: 3
 Cikti: ...\synceddata
 ```
 
-(Terminal messages are intentionally ASCII-only so they never crash on Windows code pages.)
+(Literal console messages are ASCII-only and chat names fall back to a lossy encoding when the
+terminal cannot print them, so a run never crashes on a Windows code page.)
 
 ---
 
@@ -122,7 +123,7 @@ Every direct child of `newdata/` is treated as one conversation:
 ```
 newdata/
 ├── Family/
-│   ├── WhatsApp Sohbeti ile Family.txt
+│   ├── Family ile WhatsApp Sohbeti.txt
 │   ├── IMG-20240110-WA0001.jpg
 │   ├── VID-20240110-WA0002.mp4
 │   └── ...
@@ -206,7 +207,7 @@ duplicating history.
 | Type | Detected by | Rendered as |
 | --- | --- | --- |
 | `text` | default | plain bubble with preserved line breaks |
-| `image` | `IMG-*`, `.jpg`, `.jpeg`, `.png`, `.gif`, `.bmp`, `.webp` | inline image, clickable for fullscreen |
+| `image` | `IMG-*`, `.jpg`, `.jpeg`, `.png`, `.gif` | inline image, clickable for fullscreen |
 | `video` | `VID-*`, `.mp4`, `.mov`, `.avi`, `.mkv`, `.3gp` | inline player with generated thumbnail |
 | `audio` | `AUD-*`, `.m4a`, `.mp3`, `.ogg`, `.opus`, `.wav`, `.aac` | compact audio player |
 | `sticker` | `STK-*`, `.webp` | small centered image |
@@ -243,11 +244,12 @@ Pages live at `synceddata/html/{slug}.html` and are linked from `index.html`.
 
 ## Search, pagination and deep links
 
-- **In-chat search** filters the visible bubbles in the current page and highlights matches.
 - **Global search** runs against `window._chatIndex`, which is embedded in every chat page, and
-  groups hits per chat. Clicking a hit navigates to the right chat and page.
+  groups hits per chat with date, sender and a snippet. Clicking a hit navigates to the right
+  chat, page and message.
 - **Pagination** triggers above `PAGE_SIZE = 3000` messages. Pages break on day boundaries and
-  are ordered newest-first; the pager bar appears above and below the message list.
+  are ordered newest-first; a pager bar under the message list shows `Page X / Y` and page
+  buttons.
 - **Deep links** use the page and message ids baked into the DOM:
   - `html/{slug}.html?page=3`
   - `html/{slug}.html?page=3&msg=msg-3-42`
